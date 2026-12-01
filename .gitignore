@@ -1,0 +1,12 @@
+# Created by Pkg when developing this package; contains machine-specific paths.
+Manifest.toml
+
+# Maps generated inside the repository by mistake.
+*.html
+!src/**/assets/*.html
+*.manifest.json
+*.verification.csv
+*.summary.csv
+
+# Personal editor settings.
+.vscode/

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REFDAY F0 shift map</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#182638;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1580px;margin:auto;padding:22px}header{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:0 0 15px}h1{font-size:21px;margin:0;font-weight:650}header p{color:#5c6b7c;margin:0;font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;align-items:start}.figure-wrap{background:#fff;border:1px solid #dde3eb;border-radius:8px;overflow:hidden}#figure{display:block;width:100%;height:auto;touch-action:none;user-select:none}aside{background:#fff;padding:18px;border:1px solid #dde3eb;border-radius:8px}label.field{display:block;margin-bottom:14px;font-weight:600;font-size:12px;color:#455267}select,input[type=number]{width:100%;margin-top:5px;font:14px system-ui;color:#1c2b40;background:#fff;border:1px solid #bac5d2;border-radius:5px;padding:8px 9px}button{border:1px solid #b7c3d0;background:#fff;padding:8px 10px;border-radius:5px;font:13px system-ui;color:#213751;cursor:pointer}button:hover{background:#eef3f8}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #6b9acb;outline-offset:2px}.primary{background:#24496d;color:#fff;border-color:#24496d;width:100%;font-weight:600}.primary:hover{background:#193b5c}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.checks{display:grid;gap:7px;margin:12px 0;font-size:13px}.checks label{display:flex;gap:8px;align-items:center}.checks input{accent-color:#24496d}hr{border:0;border-top:1px solid #e3e7ed;margin:17px 0}h2{font-size:13px;margin:0 0 9px;font-weight:650}.values{width:100%;border-collapse:collapse;font-size:12px}.values td{padding:4px 0;vertical-align:top}.values td:last-child{text-align:right;font-variant-numeric:tabular-nums}.muted{color:#677487;font-size:12px}.hint{margin:12px 0 0;font-size:12px;color:#637285}#status{min-height:20px;margin-top:9px;font-size:12px;color:#456047}#tooltip{position:fixed;z-index:10;display:none;pointer-events:none;max-width:315px;background:#17263bf5;color:white;padding:10px 12px;border-radius:6px;font-size:12px;box-shadow:0 4px 20px #10203822;white-space:pre-line}details{margin-top:16px;font-size:12px;color:#5a6879}summary{cursor:pointer;color:#334c69}#top-nodes td:first-child{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:980px){main{padding:12px}.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}aside>.section{min-width:0}header{display:block}header p{margin-top:4px}}@media(max-width:540px){aside{grid-template-columns:1fr}.figure-wrap{overflow-x:auto}#figure{min-width:640px}}@media print{body{background:#fff}header,aside{display:none}main{padding:0;max-width:none}.layout{display:block}.figure-wrap{border:0}#figure{width:100%}}
+input[type=range]{width:100%;accent-color:#594192}</style>
+</head>
+<body>
+<main>
+<header><h1>REFDAY shifting patterns</h1><p id="page-context">Loading saved results…</p></header>
+<div class="layout">
+<div class="figure-wrap"><svg id="figure" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 920" role="img" aria-label="Interactive geographic network map of nodal shifts and line F0 contributions"></svg></div>
+<aside aria-label="Map controls">
+<div class="section">
+<label class="field">Model timestep<select id="timestep" aria-label="Model timestep"></select></label>
+<div class="row"><button id="previous-time" aria-label="Previous timestep">Previous</button><button id="next-time" aria-label="Next timestep">Next</button></div>
+<p id="load-status" class="hint" role="status" aria-live="polite"></p>
+<label class="field">Scenario<select id="scenario" aria-label="Scenario"></select></label>
+<label class="field">Shift component<select id="component" aria-label="Shift component"></select></label>
+<label class="field">Inspect line<select id="focus" aria-label="Inspect line"></select></label>
+<label class="field">Node values<select id="node-mode" aria-label="Node values"><option value="injection">Nodal injection shift</option><option value="attribution">Contribution to inspected line F0</option></select></label>
+<label class="field">Visible AC lines<select id="line-scope" aria-label="Visible AC lines"><option value="all">All AC lines</option><option value="binding">Binding lines and inspected line</option><option value="focus">Inspected line only</option></select></label>
+<label class="field">Colour and size scales<select id="scale-mode" aria-label="Colour and size scales"><option value="common">Common across scenarios</option><option value="current">Fit selected scenario</option></select></label>
+<label class="field">Line width <span id="line-width-value">100%</span><input id="line-width" type="range" min="25" max="250" step="1" value="100" aria-label="Line width in percent of the automatic size"></label>
+<div class="checks"><label><input id="node-labels" type="checkbox">Node labels</label><label><input id="line-labels" type="checkbox">All visible line labels</label><label><input id="show-dc" type="checkbox" checked>DC links</label></div>
+<div class="row"><button id="zoom-in" aria-label="Zoom in">Zoom +</button><button id="zoom-out" aria-label="Zoom out">Zoom −</button><button id="reset-view">Reset view</button></div>
+<p class="hint">Drag to pan; scroll to zoom. Click an AC line to inspect it. Hover over nodes or lines for their values.</p>
+<hr>
+<label class="field">Export format<select id="export-format" aria-label="Export format"><option value="svg">SVG (editable vector)</option><option value="png">PNG (3× resolution)</option><option value="pdf">PDF (vector)</option></select></label>
+<button class="primary" id="export-view">Export current view</button>
+<div id="status" role="status" aria-live="polite"></div>
+<hr>
+</div>
+<div class="section">
+<h2 id="selected-title">Inspected line</h2>
+<table class="values"><tbody id="selected-values"></tbody></table>
+<hr>
+<h2>Largest nodal contributions</h2>
+<p class="muted" id="top-description"></p>
+<table class="values"><tbody id="top-nodes"></tbody></table>
+<hr>
+<details><summary>Values and signs</summary><p>AC line colours show the signed F0 contribution of the selected shift component. Total is the sum of applied components, relative to the unshifted reference day.</p><p>Nodal injection shifts are export-positive: a positive load shift means a load reduction. In attribution mode, each node shows its contribution to the inspected line's F0 shift.</p><p>The residual <code>np_relax</code> is not an applied shift and is excluded. <span id="gsk-description"></span> Binding values refer to the complete day-ahead result at the selected time, independently of the selected component.</p><p>Common scales compare available scenarios at the selected timestep. They can change with timestep, component, inspected line and line filter. Unavailable scenarios are disabled.</p><p>SVG, PNG and PDF preserve the displayed viewport, selections, labels and legends. They contain the figure only.</p><p>In dense networks, lines and node circles are drawn thinner and smaller, depending on the median on-screen line length; zooming in restores their full size. The line-width slider scales lines further. Its starting value comes from the builder's <code>line_width</code> keyword. Node circle areas and the legend keep their relative scale.</p></details>
+</div>
+</aside>
+</div>
+</main>
+<div id="tooltip" role="tooltip"></div>
+<script id="map-data" type="application/json">__MAP_DATA__</script>
+<script id="map-geography" type="application/json">__MAP_GEOGRAPHY__</script>
+__MAP_BLOCKS__
+__PDF_LIBRARIES__
+<script>__MAP_JS__</script>
+</body>
+</html>
